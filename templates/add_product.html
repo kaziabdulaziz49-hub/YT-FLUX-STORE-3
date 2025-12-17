@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Add Product – YT FLUX</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    background:#0f0f0f;
+    color:#fff;
+    font-family:'Segoe UI',sans-serif;
+}
+.container{
+    max-width:600px;
+    margin:60px auto;
+    background:#181818;
+    padding:30px;
+    border-radius:18px;
+}
+input,textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:14px;
+    border:none;
+    border-radius:10px;
+    background:#222;
+    color:#fff;
+}
+button{
+    width:100%;
+    padding:14px;
+    background:#ff0033;
+    border:none;
+    border-radius:12px;
+    color:#fff;
+    font-weight:700;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Add Product</h2>
+
+    <form method="POST" action="{{ url_for('add_product') }}" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <input type="text" name="title" placeholder="Product Title" required>
+        <textarea name="desc" placeholder="Product Description" required></textarea>
+        <input type="url" name="link" placeholder="Affiliate Link" required>
+
+        <button>Publish Product</button>
+    </form>
+</div>
+
+</body>
+</html>

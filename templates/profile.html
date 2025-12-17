@@ -1,0 +1,8 @@
+<h2>Profile</h2>
+<p>Email: {{ session['user'] }}</p>
+
+{% if session.get('is_admin') %}
+<a href="/admin">Admin Panel</a><br>
+{% endif %}
+
+<a href="/logout">Logout</a>

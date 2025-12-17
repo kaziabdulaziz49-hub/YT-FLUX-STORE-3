@@ -1,0 +1,19 @@
+<h2>Admin Dashboard</h2>
+
+<form method="post" enctype="multipart/form-data">
+    <input name="name" placeholder="Product Name"><br><br>
+    <input name="price" placeholder="Price"><br><br>
+    <input name="platform" placeholder="Platform"><br><br>
+    <input name="link" placeholder="Affiliate Link"><br><br>
+    <textarea name="description" placeholder="Description"></textarea><br><br>
+    <input type="file" name="image"><br><br>
+    <button>Add Product</button>
+</form>
+
+<hr>
+
+<ul>
+{% for p in products %}
+    <li>{{ p.name }} - {{ p.platform }}</li>
+{% endfor %}
+</ul>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Buyers – YT FLUX</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+body{
+    background:#0f0f0f;
+    color:#fff;
+}
+
+.topbar{
+    background:#181818;
+    padding:16px 24px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #2a2a2a;
+}
+.brand{
+    font-size:22px;
+    font-weight:700;
+    color:#ff0033;
+}
+.back{
+    color:#ff9f00;
+    text-decoration:none;
+    font-weight:700;
+}
+
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    padding:20px;
+}
+
+.title{
+    font-size:26px;
+    margin-bottom:20px;
+}
+
+.table-box{
+    background:#181818;
+    border-radius:14px;
+    border:1px solid #262626;
+    overflow:hidden;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td{
+    padding:14px;
+    text-align:left;
+}
+
+th{
+    background:#141414;
+    color:#ff9f00;
+}
+
+tr{
+    border-bottom:1px solid #262626;
+}
+
+tr:last-child{
+    border-bottom:none;
+}
+
+.empty{
+    padding:30px;
+    text-align:center;
+    opacity:.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <div class="brand">YT FLUX – Buyers</div>
+    <a href="{{ url_for('dashboard') }}" class="back">⬅ Dashboard</a>
+</div>
+
+<div class="container">
+    <div class="title">Buyers / Orders History</div>
+
+    <div class="table-box">
+        {% if orders %}
+        <table>
+            <tr>
+                <th>#</th>
+                <th>Product ID</th>
+                <th>Total Orders</th>
+            </tr>
+
+            {% for pid, count in orders.items() %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ pid }}</td>
+                <td>{{ count }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <div class="empty">
+            No orders yet.
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
